@@ -8,7 +8,7 @@ function showSignupAlert(message, isError = false) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
-    await fetchCsrfToken();
+    await ensurePublicCsrf();
   } catch (error) {
     showSignupAlert(error.message || "Unable to connect to auth service.", true);
   }
@@ -28,6 +28,8 @@ signupForm.addEventListener("submit", async (event) => {
   };
 
   try {
+    await ensurePublicCsrf();
+
     const response = await apiRequest("/api/auth/signup", {
       method: "POST",
       body: JSON.stringify(payload)
@@ -35,6 +37,14 @@ signupForm.addEventListener("submit", async (event) => {
 
     const data = await parseJsonSafe(response);
     if (!response.ok) {
+      if (data.csrf_required) {
+        try {
+          await fetchCsrfToken();
+        } catch (error) {
+          showSignupAlert("Session security token refresh failed. Reload and try again.", true);
+          return;
+        }
+      }
       showSignupAlert(data.message || "Signup failed", true);
       return;
     }

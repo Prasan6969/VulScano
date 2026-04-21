@@ -1,4 +1,12 @@
-const API_BASE_URL = window.VULSCANO_API_BASE_URL || "http://127.0.0.1:5000";
+const API_BASE_URL = (() => {
+  if (window.VULSCANO_API_BASE_URL) {
+    return window.VULSCANO_API_BASE_URL;
+  }
+
+  const protocol = window.location.protocol === "https:" ? "https:" : "http:";
+  const host = window.location.hostname || "127.0.0.1";
+  return `${protocol}//${host}:5000`;
+})();
 
 function getCookie(name) {
   const cookies = document.cookie ? document.cookie.split("; ") : [];
@@ -47,7 +55,21 @@ async function apiRequest(path, options = {}) {
 async function parseJsonSafe(response) {
   const contentType = response.headers.get("content-type") || "";
   if (!contentType.includes("application/json")) {
-    return {};
+    const fallbackText = await response.text();
+    return fallbackText ? { message: fallbackText } : {};
   }
   return response.json();
+}
+
+async function ensurePublicCsrf() {
+  if (getCookie("public_csrf")) {
+    return;
+  }
+  await fetchCsrfToken();
+
+  if (!getCookie("public_csrf")) {
+    throw new Error(
+      "Security cookie was not set. Open frontend over http://localhost:<port> or http://127.0.0.1:<port>, and use the same host as the backend."
+    );
+  }
 }

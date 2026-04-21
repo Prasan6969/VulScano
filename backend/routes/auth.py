@@ -53,7 +53,30 @@ def _public_csrf_valid() -> bool:
     return cookie_token == header_token
 
 
+def _public_csrf_error_response():
+    token = generate_secure_token(24)
+    response = make_response(
+        jsonify(
+            {
+                "message": "CSRF token missing or invalid. Please retry.",
+                "csrf_required": True,
+            }
+        ),
+        400,
+    )
+    response.set_cookie(
+        "public_csrf",
+        token,
+        max_age=60 * 60,
+        secure=current_app.config["JWT_COOKIE_SECURE"],
+        httponly=False,
+        samesite=current_app.config["JWT_COOKIE_SAMESITE"],
+    )
+    return response
+
+
 @auth_bp.get("/csrf")
+@limiter.exempt
 def issue_public_csrf():
     token = generate_secure_token(24)
     response = make_response(jsonify({"csrf": "issued"}), 200)
@@ -72,7 +95,7 @@ def issue_public_csrf():
 @limiter.limit("8 per hour")
 def signup():
     if not _public_csrf_valid():
-        return jsonify({"message": "CSRF token missing or invalid"}), 400
+        return _public_csrf_error_response()
 
     payload = request.get_json(silent=True) or {}
     full_name = clean_text(payload.get("full_name"), max_len=150)
@@ -126,7 +149,7 @@ def signup():
 @limiter.limit("20 per hour")
 def login():
     if not _public_csrf_valid():
-        return jsonify({"message": "CSRF token missing or invalid"}), 400
+        return _public_csrf_error_response()
 
     payload = request.get_json(silent=True) or {}
     identity = clean_text(payload.get("identity"), max_len=190)
@@ -268,7 +291,7 @@ def logout():
 @limiter.limit("6 per hour")
 def forgot_password():
     if not _public_csrf_valid():
-        return jsonify({"message": "CSRF token missing or invalid"}), 400
+        return _public_csrf_error_response()
 
     payload = request.get_json(silent=True) or {}
     email = clean_text(payload.get("email"), max_len=190).lower()
@@ -303,7 +326,7 @@ def forgot_password():
 @limiter.limit("10 per hour")
 def reset_password():
     if not _public_csrf_valid():
-        return jsonify({"message": "CSRF token missing or invalid"}), 400
+        return _public_csrf_error_response()
 
     payload = request.get_json(silent=True) or {}
     raw_token = clean_text(payload.get("token"), max_len=255)

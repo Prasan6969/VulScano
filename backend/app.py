@@ -1,5 +1,6 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
+import re
 
 from config import Config
 from extensions import bcrypt, db, jwt, limiter, migrate
@@ -16,7 +17,15 @@ def create_app() -> Flask:
 
     CORS(
         app,
-        resources={r"/api/*": {"origins": app.config["FRONTEND_ORIGINS"]}},
+        resources={
+            r"/api/*": {
+                "origins": app.config["FRONTEND_ORIGINS"]
+                + [
+                    re.compile(r"^http://127\.0\.0\.\d+:\d+$"),
+                    re.compile(r"^http://localhost:\d+$"),
+                ]
+            }
+        },
         supports_credentials=True,
     )
 
@@ -44,6 +53,10 @@ def create_app() -> Flask:
 
     @jwt.token_in_blocklist_loader
     def token_in_blocklist(jwt_header, jwt_payload):
+        if jwt_payload.get("type") == "access":
+            # Access tokens are short-lived and not persisted in sessions table.
+            return False
+
         jti = jwt_payload.get("jti")
         from models.db import Session
 

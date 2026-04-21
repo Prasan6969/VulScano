@@ -7,7 +7,7 @@ function showForgotAlert(message, isError = false) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  await fetchCsrfToken();
+  await ensurePublicCsrf();
 });
 
 forgotForm.addEventListener("submit", async (event) => {
@@ -17,6 +17,8 @@ forgotForm.addEventListener("submit", async (event) => {
   const payload = {
     email: document.getElementById("email").value
   };
+
+  await ensurePublicCsrf();
 
   const response = await apiRequest("/api/auth/forgot-password", {
     method: "POST",

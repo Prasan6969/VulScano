@@ -11,7 +11,7 @@ function showLoginAlert(message, isError = false) {
 
 document.addEventListener("DOMContentLoaded", async () => {
   try {
-    await fetchCsrfToken();
+    await ensurePublicCsrf();
   } catch (error) {
     showLoginAlert(error.message || "Unable to connect to auth service.", true);
   }
@@ -39,6 +39,8 @@ loginForm.addEventListener("submit", async (event) => {
   };
 
   try {
+    await ensurePublicCsrf();
+
     const response = await apiRequest("/api/auth/login", {
       method: "POST",
       body: JSON.stringify(payload)

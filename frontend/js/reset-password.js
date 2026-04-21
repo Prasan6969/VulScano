@@ -7,7 +7,7 @@ function showResetAlert(message, isError = false) {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
-  await fetchCsrfToken();
+  await ensurePublicCsrf();
 });
 
 resetForm.addEventListener("submit", async (event) => {
@@ -19,6 +19,8 @@ resetForm.addEventListener("submit", async (event) => {
     password: document.getElementById("password").value,
     confirm_password: document.getElementById("confirm_password").value
   };
+
+  await ensurePublicCsrf();
 
   const response = await apiRequest("/api/auth/reset-password", {
     method: "POST",
