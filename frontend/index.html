@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulScano | AI Vulnerability Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-glow"></div>
+
+  <header class="navbar">
+    <a href="index.html" class="logo" aria-label="VulScano home">
+      <span class="logo-mark">VS</span>
+      <span class="logo-text">VulScano</span>
+    </a>
+    <nav class="nav-actions" aria-label="Primary actions">
+      <a href="login.html" class="btn btn-ghost">Login</a>
+      <a href="signup.html" class="btn btn-solid">Sign Up</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">AI-Powered Security Intelligence</p>
+      <h1 id="hero-title">Scan Smarter. Patch Faster. Stay Ahead.</h1>
+      <p class="hero-copy">
+        VulScano uses intelligent analysis to detect exposed ports, weak points,
+        and exploit risks before attackers find them.
+      </p>
+
+      <form id="scan-form" class="scan-box" novalidate>
+        <label for="scan-input" class="sr-only">Scan target</label>
+        <input
+          id="scan-input"
+          name="target"
+          type="text"
+          autocomplete="off"
+          placeholder="AI-Scan"
+          aria-label="Enter URL, domain, or IP"
+          required
+        >
+        <button type="submit" class="scan-btn">Scan</button>
+      </form>
+
+      <p class="scan-hint">Try domain, endpoint, or IP address to begin a deep security check.</p>
+    </section>
+
+    <section class="reviews" aria-labelledby="reviews-title">
+      <h2 id="reviews-title">Trusted by Security-First Teams</h2>
+      <div class="review-grid">
+        <article class="review-card">
+          <h3>Riya Subedi</h3>
+          <p class="role">CTO, NexaCommerce</p>
+          <p>
+            "VulScano helped us catch a critical misconfiguration in staging before release.
+            The scan flow is clean and insanely fast."
+          </p>
+        </article>
+
+        <article class="review-card">
+          <h3>Ashish Kafle</h3>
+          <p class="role">DevSecOps Lead, CloudForge</p>
+          <p>
+            "The vulnerability insights are practical and easy to act on.
+            It feels like having an AI security analyst available 24/7."
+          </p>
+        </article>
+
+        <article class="review-card">
+          <h3>Stuti kalakheti</h3>
+          <p class="role">Founder, SafeStack Labs</p>
+          <p>
+            "We reduced weekly manual checks by half.
+            VulScano gave our team confidence with every deployment."
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 VulScano. Defend before breach.</p>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Contact</a>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

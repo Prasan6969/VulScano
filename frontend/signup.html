@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulScano | Sign Up</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-main">
+    <a href="index.html" class="logo auth-logo" aria-label="Back to home">
+      <span class="logo-mark">VS</span>
+      <span class="logo-text">VulScano</span>
+    </a>
+
+    <section class="auth-card" aria-labelledby="signup-title">
+      <p class="eyebrow">Create Account</p>
+      <h1 id="signup-title">Join VulScano</h1>
+      <p class="auth-copy">Get real-time AI-powered vulnerability scanning for your network.</p>
+
+      <form id="signup-form" class="form-grid" novalidate>
+        <label for="full_name">Full Name</label>
+        <input id="full_name" name="full_name" type="text" required autocomplete="name">
+
+        <label for="email">Email Address</label>
+        <input id="email" name="email" type="email" required autocomplete="email">
+
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required autocomplete="new-password">
+
+        <label for="confirm_password">Confirm Password</label>
+        <input id="confirm_password" name="confirm_password" type="password" required autocomplete="new-password">
+
+        <label for="user_type">User Type</label>
+        <select id="user_type" name="user_type" required>
+          <option value="">Select your role</option>
+          <option value="Non-Technical User">Non-Technical User</option>
+          <option value="Technical User">Technical User</option>
+        </select>
+
+        <button class="btn btn-solid auth-btn" type="submit">Create Account</button>
+      </form>
+
+      <p id="signup-alert" class="alert" role="status" aria-live="polite"></p>
+
+      <div class="auth-links">
+        <a href="login.html">Already have an account?</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/signup.js"></script>
+</body>
+</html>

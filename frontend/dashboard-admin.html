@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulScano | Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-main">
+    <section class="auth-card">
+      <p class="eyebrow">Administrator Panel</p>
+      <h1>Full control of VulScano platform</h1>
+      <p class="auth-copy">Manage users, assign roles, inspect audit logs, and monitor analytics securely.</p>
+      <p class="alert success" id="dashboard-user"></p>
+      <div class="auth-actions">
+        <button id="load-users" class="btn btn-solid auth-btn" type="button">Load Users</button>
+      </div>
+      <pre id="admin-users" class="admin-pre"></pre>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script>
+    (async () => {
+      const user = await ensureAuthenticated();
+      if (!user) {
+        return;
+      }
+      if (!roleAllowed(user.role, ["admin"])) {
+        window.location.href = "login.html";
+        return;
+      }
+      document.getElementById("dashboard-user").textContent = `Logged in as ${user.full_name} (${user.role})`;
+    })();
+
+    document.getElementById("load-users").addEventListener("click", async () => {
+      const response = await apiRequest("/api/admin/users", { method: "GET" });
+      const data = await response.json();
+      document.getElementById("admin-users").textContent = JSON.stringify(data, null, 2);
+    });
+  </script>
+</body>
+</html>

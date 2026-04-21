@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulScano | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="dashboard-shell">
+    <header class="top-nav">
+      <a href="index.html" class="logo" aria-label="VulScano home">
+        <span class="logo-mark">VS</span>
+        <span class="logo-text">VulScano</span>
+      </a>
+      <nav class="top-menu" aria-label="Dashboard Navigation">
+        <a href="#" class="top-link active">Dashboard</a>
+        <a href="#" class="top-link" id="new-scan-nav">New Scan</a>
+        <a href="#" class="top-link">Reports</a>
+        <button type="button" class="top-link top-btn">Notifications <span class="dot"></span></button>
+      </nav>
+      <div class="profile-actions">
+        <button type="button" id="profile-menu" class="btn btn-ghost">Profile</button>
+        <button type="button" id="logout-btn" class="btn btn-solid">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="welcome-panel">
+        <div>
+          <p class="eyebrow">Welcome Panel</p>
+          <h1>AI-Powered Network Vulnerability Scanner and Report Generator</h1>
+          <p class="auth-copy" id="dashboard-user"></p>
+          <p class="alert success" id="role-note"></p>
+        </div>
+        <button type="button" id="new-scan-btn" class="btn btn-solid new-scan-btn">+ New Scan</button>
+      </section>
+
+      <section class="summary-section" aria-label="Quick Summary Cards">
+        <article class="summary-card">
+          <p>Total Scans</p>
+          <h3 id="total-scans">0</h3>
+        </article>
+        <article class="summary-card">
+          <p>Running Scans</p>
+          <h3 id="running-scans">0</h3>
+        </article>
+        <article class="summary-card">
+          <p>Completed Scans</p>
+          <h3 id="completed-scans">0</h3>
+        </article>
+        <article class="summary-card">
+          <p>Critical Vulnerabilities</p>
+          <h3 id="critical-vulns">0</h3>
+        </article>
+        <article class="summary-card">
+          <p>Reports Generated</p>
+          <h3 id="reports-generated">0</h3>
+        </article>
+      </section>
+
+      <section class="dashboard-lower">
+        <article class="panel-card">
+          <h2>Recent Activity</h2>
+          <ul id="recent-activity" class="activity-list"></ul>
+        </article>
+
+        <article class="panel-card">
+          <h2>Severity Chart</h2>
+          <div id="severity-chart" class="severity-bars"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth-guard.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

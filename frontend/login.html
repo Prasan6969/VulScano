@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VulScano | Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="auth-main">
+    <a href="index.html" class="logo auth-logo" aria-label="Back to home">
+      <span class="logo-mark">VS</span>
+      <span class="logo-text">VulScano</span>
+    </a>
+
+    <section class="auth-card" aria-labelledby="login-title">
+      <p class="eyebrow">Secure Login</p>
+      <h1 id="login-title">Access Your Security Console</h1>
+      <p class="auth-copy">Sign in to launch scans, track vulnerabilities, and review AI reports.</p>
+
+      <form id="login-form" class="form-grid" novalidate>
+        <label for="identity">Email or Username</label>
+        <input id="identity" name="identity" type="text" required autocomplete="username">
+
+        <label for="password">Password</label>
+        <div class="password-wrap">
+          <input id="password" name="password" type="password" required autocomplete="current-password">
+          <button type="button" id="toggle-password" class="toggle-btn">Show</button>
+        </div>
+
+        <div class="remember-wrap">
+          <input id="remember_me" type="checkbox" name="remember_me">
+          <label for="remember_me">Remember me</label>
+        </div>
+
+        <div id="captcha-wrap" class="hidden">
+          <label for="captcha_answer">CAPTCHA: type <strong>vulscano-human</strong></label>
+          <input id="captcha_answer" name="captcha_answer" type="text" autocomplete="off">
+        </div>
+
+        <button class="btn btn-solid auth-btn" type="submit">Login</button>
+      </form>
+
+      <p id="login-alert" class="alert" role="status" aria-live="polite"></p>
+
+      <div class="auth-links">
+        <a href="forgot-password.html">Forgot password?</a>
+        <a href="signup.html">Create account</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
